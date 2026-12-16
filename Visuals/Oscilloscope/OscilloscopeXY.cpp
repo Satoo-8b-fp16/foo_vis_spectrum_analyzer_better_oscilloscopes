@@ -486,15 +486,6 @@ HRESULT oscilloscope_xy_t::CreateSignalGeometry(const audio_chunk & chunk, ComPt
 
     const audio_sample * Frames = chunk.get_data();
 
-    if (_State._ZeroCrossingTrigger && (FrameCount >= 4))
-    {
-        FrameCount /= 2;
-
-        const size_t CrossIndex = FindZeroCrossing(Frames, FrameCount, ChannelCount);
-
-        Frames += CrossIndex * ChannelCount;
-    }
-
     if (FrameCount < 2)
         return S_FALSE;
 

@@ -326,14 +326,14 @@ size_t oscilloscope_base_t::FindZeroCrossing(const audio_sample * frames, size_t
     {
         const audio_sample * Frame = frames + i;
 
-        audio_sample Sample0 = frames[0];
-        audio_sample Sample1 = frames[channelCount];
+        audio_sample Sample0 = frames[i];
+        audio_sample Sample1 = frames[i + channelCount];
 
         for (size_t j = 2; (j < frameCount) && (j <= CrossIndex); ++j)
         {
             Frame += channelCount;
 
-            const audio_sample Sample2 = frames[channelCount];
+            const audio_sample Sample2 = Frame[channelCount];
 
             // Is this a rising zero crossing? Confirm with the next sample.
             if ((Sample0 < 0.) && (Sample1 >= 0.) && (Sample2 >= 0.))
