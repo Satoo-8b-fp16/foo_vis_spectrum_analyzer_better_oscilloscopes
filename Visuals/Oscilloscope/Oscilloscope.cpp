@@ -341,10 +341,9 @@ HRESULT oscilloscope_t::CreateSignalGeometry(const audio_chunk & chunk, const D2
         const size_t CrossIndex = FindZeroCrossing(Frames, SearchFrameCount, ChannelCount);
 
         if (CrossIndex < SearchFrameCount)
-        {
-            Frames     += CrossIndex * ChannelCount;
-            FrameCount -= CrossIndex;
-        }
+            Frames += CrossIndex * ChannelCount;
+
+        FrameCount = SearchFrameCount; // Always draw the same time span to keep the horizontal scale stable.
     }
 
     if (FrameCount < 2)
